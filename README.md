@@ -27,3 +27,7 @@ TOUCH!で音を有効にしてから映像を始めます。映像が終わる�
 GitHub Actionsの `Publish game to GitHub Pages` が、main更新時に `dist/` をGitHub Pagesへ公開します。リポジトリのPages設定は「GitHub Actions」を使用してください。
 
 音声の回帰テストは `node tests/audio.cjs`、戦闘・画面の回帰テストは `node tests/dialogue.cjs` です。後者は `@napi-rs/canvas` が必要です。元画像や音楽生成用スクリプトは `scripts/` に保存しています。
+
+## 旧素材の保管
+
+現行の配信対象は `dist/` のみです。廃止した音声入力・旧BGM・旧アニメーション素材と旧仕様のテストは `archive/legacy/` に移動しました。旧テストは歴史資料であり、現行の回帰テストは上記の `tests/audio.cjs` と `tests/dialogue.cjs` です。旧素材を制作で再利用する場合はアーカイブから取得してください。

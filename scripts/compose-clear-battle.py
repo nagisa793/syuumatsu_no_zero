@@ -10,8 +10,8 @@ import numpy as np
 from scipy.signal import butter, sosfilt
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "dist/assets/music/zero-debug-battle-v14.mp3"
-OUTPUT = ROOT / "dist/assets/music/zero-debug-battle-v17.mp3"
+SOURCE = ROOT / "archive/legacy/dist/assets/music/zero-debug-battle-v14.mp3"
+OUTPUT = ROOT / "archive/legacy/dist/assets/music/zero-debug-battle-v17.mp3"
 SR = 44100
 BPM = 172
 BEAT = 60 / BPM

@@ -10,12 +10,13 @@ import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
 MUSIC=ROOT/'dist/assets/music'
+LEGACY_MUSIC=ROOT/'archive/legacy/dist/assets/music'
 REFERENCE='zero-home-opening-v2.mp3'
 TRACKS=[('zero-debug-battle-v17.mp3','zero-debug-battle-v89.mp3',-7.8,'256k'),
         ('zero-error-horror.mp3','zero-error-horror-v89.mp3',-3.3,'192k')]
 
 def measure(name):
-    result=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',str(MUSIC/name),
+    result=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',str((MUSIC/name) if (MUSIC/name).exists() else (LEGACY_MUSIC/name)),
         '-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True,check=True)
     text=result.stderr
     tail=text[text.rfind('Summary:'):]
@@ -30,7 +31,7 @@ def measure(name):
 
 def render(spec):
     original,output,gain,bitrate=spec
-    subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-i',str(MUSIC/original),
+    subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-i',str(LEGACY_MUSIC/original),
         '-vn','-af',f'volume={gain}dB','-codec:a','libmp3lame','-b:a',bitrate,str(MUSIC/output)],check=True)
     return output
 
