@@ -10,7 +10,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'scripts/art-source/home-manga-original.jpg'
-OUT = ROOT / 'dist/assets/home/manga-home-v80.png'
+OUT = ROOT / 'archive/legacy/dist/assets/home/manga-home-v80.png'
 
 source = Image.open(SOURCE).convert('RGB')
 gray = source.convert('L')

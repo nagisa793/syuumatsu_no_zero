@@ -22,7 +22,6 @@ const errorImages=errorAssets.map(()=>new Image());
 errorImages.forEach((im,i)=>{im.onload=()=>{errorSprites[i]=prepareErrorSheet(im,i);if(errorImages.every(x=>x.complete&&x.naturalWidth)&&errorSprites.filter(Boolean).length===errorImages.length){errorArtReady=true;if(errorArtPending){errorArtPending=false;startErrorEncounter()}}};im.onerror=()=>{errorArtPending=false;$('nextEnemy').disabled=false;msg('敵の画像を読み込めませんでした。もう一度試してください。')};im.src=errorAssets[i]});
 const ERROR_SWING=Object.freeze({strike:.6,retract:.22,duration:.82});
 function errorSwingCells(b){return [0,1,2].flatMap(r=>[b.c-2,b.c-1].filter(c=>c>=0&&c<6).map(c=>({c,r,layer:1})))}
-function errorSwingRow(b){return b.attack==='swingStrike'&&b.attackAge<ERROR_SWING.strike?Math.min(2,Math.floor(b.attackAge/(ERROR_SWING.strike/3))):null}
 function createError(){
  return {id:1,type:'error',c:3,r:1,layer:0,hp:500,max:500,phase:1,hit:0,stun:0,motion:null,cd:2.3,stepWait:.8,attack:null,tell:0,attackAge:0,aimRow:1,targetLayer:0,summoned:0};
 }

@@ -1,10 +1,5 @@
 'use strict';
 // Pixel-space battle renderer. All gameplay uses the fixed 60 Hz simulation.
-function actorShadowCells(a){
- if(a.attackMotion&&['bomb','drill','ram'].includes(a.attackMotion.kind))return [{c:insectWorldCol(a),r:a.r,layer:a.attackMotion.kind==='bomb'?1:a.layer}];
- if(a.type!=='error')return[{c:a.c+(bugWidth(a)-1)/2,r:a.r,layer:a.layer}];
- return [...errorBody(a).map(p=>({...p,layer:a.layer})),{c:a.c,r:a.r,layer:1}].filter(p=>p.c>=0&&p.c<6&&p.r>=0&&p.r<3);
-}
 function actorGroundAnchor(a){
  // Depth follows the position on the board; altitude never reverses foreground order.
  if(a.zero){
